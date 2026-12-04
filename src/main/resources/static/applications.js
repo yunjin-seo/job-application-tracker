@@ -1,6 +1,7 @@
 const statusFilter = document.getElementById("status-filter");
 const message = document.getElementById("message");
 const list = document.getElementById("application-list");
+const applicationCount = document.getElementById("application-count");
 
 document.getElementById("add-application").addEventListener("click", () => {
     window.location.href = "/";
@@ -25,6 +26,8 @@ async function loadApplications() {
             : applications.filter(
                 application => application.status === selectedStatus
             );
+
+        applicationCount.textContent = visibleApplications.length;
 
         message.textContent = visibleApplications.length === 0
             ? "No applications found."
